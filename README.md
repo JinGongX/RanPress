@@ -9,7 +9,7 @@
 <p align="center">   <a href="[https://github.com/JinGongX/RanPress/blob/main/LICENSE](https://github.com/JinGongX/RanPress/blob/main/LICENSE)">    
 <img alt="License" src="https://img.shields.io/badge/license-MIT-blue.svg"/>   </a>   
 <a href="[https://github.com/JinGongX/RanPress/releases](https://github.com/JinGongX/RanPress/releases)">     
-<img alt="Version" src="https://img.shields.io/github/v/release/JinGongX/RanPress?style=flat-square&color=orange" />   </a>   <a href="[https://github.com/JinGongX/RanPress/releases](https://github.com/JinGongX/RanPress/releases)">    
+<img alt="Version" src="https://img.shields.io/github/v/release/JinGongX/RanPress?style=flat-square&color=orange" />   </a>   <a href="https://github.com/JinGongX/RanPress/releases">    
  <img alt="Downloads" src="https://img.shields.io/github/downloads/JinGongX/RanPress/total?style=flat-square&color=brightgreen" />   </a>   <a href="[https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2FJinGongX%2FRanPress](https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2FJinGongX%2FRanPress)">   
    <img alt="Visitors" src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FJinGongX%2FRanPress&countColor=%23263759&style=flat-square" />   </a> </p>
 
