@@ -44,8 +44,10 @@
 ### 📸 界面展示
 
 <p align="center">
-  <img src="docs/images/preview.png" width="340" />
-  <img src="docs/images/image_dark_zh.png" width="340" />
+&#x20; <img src="docs/images/preview.png" width="90%" alt="RanPress Preview" />
+</p>
+<p align="center">
+  <img src="docs/images/image_dark_zh.png" width="90%" />
 </p>
 <p align="center">
   <img src="docs/images/setting_zh.png" width="340" />
@@ -156,8 +158,10 @@ It streamlines the writing and publishing workflow by transforming Markdown cont
 ### 📸 Screenshots
 
 <p align="center">
-  <img src="docs/images/preview.png" width="340" />
-  <img src="docs/images/image_dark_en.png" width="340" />
+&#x20; <img src="docs/images/preview.png" width="90%" alt="RanPress Preview" />
+</p>
+<p align="center">
+  <img src="docs/images/image_dark_en.png" width="90%" />
 </p>
 <p align="center">
   <img src="docs/images/setting_en.png" width="340" />
