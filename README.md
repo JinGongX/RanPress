@@ -44,7 +44,12 @@
 ### 📸 界面展示
 
 <p align="center">
-&#x20; <img src="docs/images/preview.png" width="90%" alt="RanPress Preview" />
+  <img src="docs/images/preview.png" width="340" />
+  <img src="docs/images/image_dark_zh.png" width="340" />
+</p>
+<p align="center">
+  <img src="docs/images/setting_zh.png" width="340" />
+  <img src="docs/images/image_update.png" width="340" />
 </p>
 
 ### 🛠 技术栈
@@ -153,6 +158,15 @@ It streamlines the writing and publishing workflow by transforming Markdown cont
 <p align="center">
 &#x20; <img src="docs/images/preview.png" width="90%" alt="RanPress Preview" />
 </p>
+<p align="center">
+  <img src="docs/images/preview.png" width="340" />
+  <img src="docs/images/image_dark_en.png" width="340" />
+</p>
+<p align="center">
+  <img src="docs/images/setting_en.png" width="340" />
+  <img src="docs/images/image_update.png" width="340" />
+</p>
+
 
 ### 🛠 Tech Stack
 
