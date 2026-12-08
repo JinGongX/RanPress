@@ -18,16 +18,15 @@ func (s *SystemInfo) GetOS() string {
 func OSinithotkeys() string {
 	var sqlhotkeys = `
 			INSERT  OR IGNORE  INTO hotkeys (keycode, modifiers, description, target)
-			VALUES 
-				(80, 1, '剪贴板窗口快捷键', '1'),
-				(77, 1, '偏好设置快捷键 ', '2'); `
-
+			VALUES  
+				(77, 1, '打开主窗口快捷键 ', '1'); `
+	//(80, 1, '剪贴板窗口快捷键', '1'),
 	if runtime.GOOS == "darwin" {
 		sqlhotkeys = `
 			INSERT  OR IGNORE  INTO hotkeys (keycode, modifiers, description, target)
 			VALUES 
-				(34, 768, '剪贴板窗口快捷键', '1'),
-				(46, 768, '偏好设置快捷键 ', '2'); `
+				(46, 768, '打开主窗口快捷键 ', '1'); `
+		//(34, 768, '剪贴板窗口快捷键', '1'),
 	}
 	return sqlhotkeys
 }

@@ -26,7 +26,7 @@
                   RanPress
                 </div>
                 <div class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5 text-left truncate">
-                  {{ totalDocsCount }} 篇文档
+                  {{ totalDocsCount }} {{ $t('app.labels.documents') }}
                 </div>
               </div>
             </div>
@@ -37,8 +37,8 @@
         <!-- 分组栏标题 + 新建分组 -->
         <div
           class="px-4 pt-1 pb-1.5 flex items-center justify-between text-xs font-medium text-slate-400 dark:text-slate-500">
-          <span>目录分组</span>
-          <button @click="addNewGroup" title="新建分组"
+          <span>{{ $t('app.labels.group') }}</span>
+          <button @click="addNewGroup" :title="$t('app.tips.create_group')" type="button"
             class="p-1 rounded-md hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors">
             <PlusOutlined class="text-xs" />
           </button>
@@ -69,15 +69,15 @@
               <div v-if="editingGroupId !== group.id"
                 class="pointer-events-none opacity-0 translate-x-1 group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 absolute inset-y-0 right-0 flex items-center pl-7 pr-1.5 bg-gradient-to-l from-slate-200 via-slate-200/95 to-transparent dark:from-slate-800 dark:via-slate-800/95 dark:to-transparent">
                 <div class="flex items-center gap-0.5">
-                  <button type="button" @click.stop="startEditGroup(group)" title="重命名分组"
+                  <button type="button" @click.stop="startEditGroup(group)" :title="$t('app.tips.edit_group')"
                     class="w-8 p-1 rounded hover:bg-slate-300/80 dark:hover:bg-slate-700 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
                     <EditOutlined class="text-[11px]" />
                   </button>
-                  <button type="button" @click.stop="addNewDoc(group.id)" title="在此分组新建文档"
+                  <button type="button" @click.stop="addNewDoc(group.id)" :title="$t('app.tips.create_doc')"
                     class="w-8 p-1 rounded hover:bg-slate-300/80 dark:hover:bg-slate-700 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
                     <PlusOutlined class="text-[11px]" />
                   </button>
-                  <button type="button" @click.stop="confirmRemoveGroup(group)" title="删除分组"
+                  <button type="button" @click.stop="confirmRemoveGroup(group)" :title="$t('app.tips.delete_group')"
                     class="w-8 p-1 rounded hover:bg-red-100 dark:hover:bg-red-950/70 text-slate-600 hover:text-red-600 dark:text-slate-300 dark:hover:text-red-400">
                     <DeleteOutlined class="text-[11px]" />
                   </button>
@@ -117,11 +117,11 @@
                     : 'bg-gradient-to-l from-slate-200 via-slate-200/95 to-transparent dark:from-slate-800 dark:via-slate-800/95 dark:to-transparent'
                 ]">
                   <div class="flex items-center gap-0.5">
-                    <button type="button" @click.stop="startEditDoc(doc)" title="重命名文章"
+                    <button type="button" @click.stop="startEditDoc(doc)" :title="$t('app.tips.edit_doc')"
                       class="w-8 p-1 rounded hover:bg-slate-300/80 dark:hover:bg-slate-700 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
                       <EditOutlined class="text-[11px]" />
                     </button>
-                    <button type="button" @click.stop="confirmRemoveDoc(group, doc)" title="删除文章"
+                    <button type="button" @click.stop="confirmRemoveDoc(group, doc)" :title="$t('app.tips.delete_doc')"
                       class="w-8 p-1 rounded hover:bg-red-100 dark:hover:bg-red-950/70 text-slate-600 hover:text-red-600 dark:text-slate-300 dark:hover:text-red-400">
                       <DeleteOutlined class="text-[11px]" />
                     </button>
@@ -132,7 +132,7 @@
               <!-- 空分组占位提示 -->
               <div v-if="group.items.length === 0" @click="addNewDoc(group.id)"
                 class="relative text-left pl-2.5 py-1 text-xs text-slate-400 hover:text-indigo-500 cursor-pointer before:content-[''] before:absolute before:-left-3 before:top-1/2 before:w-2.5 before:border-t before:border-dashed before:border-slate-300 dark:before:border-slate-700">
-                + 点击添加文档
+                +  {{ $t('app.buttons.create_doc') }}
               </div>
             </div>
           </div>
@@ -151,11 +151,22 @@
             <span class="truncate">设置</span>
           </button>
         </div> -->
-        <div class="p-3 border-t border-slate-200/70 dark:border-slate-800 shrink-0">
+        <!-- <div class="p-3 border-t border-slate-200/70 dark:border-slate-800 shrink-0">
           <button type="button" @click="checkForUpdates" :disabled="checkingUpdate"
             class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-200">
             <CloudDownloadOutlined class="text-sm text-slate-500 dark:text-slate-400 shrink-0" />
             <span class="truncate">{{ checkingUpdate ? '正在检查...' : '检查更新' }}</span>
+          </button>
+        </div> -->
+        <div class="p-3 border-t border-slate-200/70 dark:border-slate-800 shrink-0">
+          <button type="button" @click="openSettings" :class="[
+            'w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer',
+            isSettingsOpen
+              ? 'bg-slate-200/80 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold'
+              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-200'
+          ]">
+            <SettingOutlined class="text-sm text-slate-500 dark:text-slate-400 shrink-0" />
+            <span class="truncate">{{ $t('menus.setting') }}</span>
           </button>
         </div>
       </div>
@@ -167,7 +178,7 @@
       <header
         class=" h-10 px-4 flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 drag-region shrink-0">
         <!-- 左侧：收起/展开侧边栏按钮 + 当前文档面包屑 -->
-        <div class="flex items-center gap-1 no-drag " :class="[!isSidebarOpen && ismacos ? 'pl-14' : '']">
+        <div class="flex items-center gap-1 no-drag transition-[padding-left] duration-200 ease-out" :class="[!isSidebarOpen && ismacos ? 'pl-14' : '']">
           <button @click="isSidebarOpen = !isSidebarOpen" :title="isSidebarOpen ? '收起侧边栏' : '展开侧边栏'"
             class="w-8 p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800 transition-colors">
             <!-- 自定义侧边栏开关 SVG，与参考图左上角图标一致 -->
@@ -217,6 +228,13 @@
           请在左侧选择或新建一篇 Markdown 文档
         </div>
       </main>
+
+      <Transition name="settings-fade">
+      <SettingsPage
+        v-if="isSettingsOpen" 
+        @close="isSettingsOpen = false"
+      />
+    </Transition>
     </div>
   </div>
 </template>
@@ -237,10 +255,10 @@ import {
   CloseOutlined,
   EditOutlined,
   DeleteOutlined,
-  ExclamationCircleOutlined,CloudDownloadOutlined
+  ExclamationCircleOutlined, CloudDownloadOutlined
 } from '@ant-design/icons-vue'
 import { Modal } from 'ant-design-vue'
-
+import SettingsPage from '../Setting/SettingsPage.vue'
 // 替换为你的 Wails 实际绑定路径
 import {
   ListDocNodes,
@@ -254,19 +272,26 @@ import {
 
 import General from '../General/Index.vue'
 import Markdown from '../../pages/Markdown/Index.vue'
-import { CheckForUpdates } from '../../../bindings/changeme/internal/services/appservice'
+// import { CheckForUpdates } from '../../../bindings/changeme/internal/services/appservice'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
+// const checkingUpdate = ref(false)
+// const checkForUpdates = async () => {
+//   if (checkingUpdate.value) return
+//   checkingUpdate.value = true
+//   try {
+//     await CheckForUpdates()
+//   } catch (error) {
+//     console.error('检查更新失败:', error)
+//   } finally {
+//     checkingUpdate.value = false
+//   }
+// }
 
-const checkingUpdate = ref(false)
-const checkForUpdates = async () => {
-  if (checkingUpdate.value) return
-  checkingUpdate.value = true
-  try {
-    await CheckForUpdates()
-  } catch (error) {
-    console.error('检查更新失败:', error)
-  } finally {
-    checkingUpdate.value = false
-  }
+const isSettingsOpen = ref(false)
+
+function openSettings() {
+  isSettingsOpen.value = true
 }
 
 
@@ -351,11 +376,11 @@ const loadWorkspace = async () => {
 
   if (groups.length === 0) {
     const defaultGroupId = `group-${Date.now()}`
-    await CreateDocNode(defaultGroupId, null, 'group', '默认分组', 0)
+    await CreateDocNode(defaultGroupId, null, 'group', t('app.labels.default_group'), 0)
     groups = [
       {
         id: defaultGroupId,
-        name: '默认分组',
+        name: t('app.labels.default_group'),
         expanded: true,
         sortOrder: 0,
         items: []
@@ -409,7 +434,7 @@ const toggleGroup = async (groupId: string) => {
 // 新增分组
 const addNewGroup = async () => {
   const id = `group-${Date.now()}`
-  const name = `新建分组 ${docGroups.value.length + 1}`
+  const name = `${t('app.tips.create_group')} ${docGroups.value.length + 1}`
   const sortOrder = docGroups.value.length
 
   await CreateDocNode(id, null, 'group', name, sortOrder)
@@ -433,7 +458,7 @@ const addNewDoc = async (groupId: string) => {
   }
 
   const newId = `doc-${Date.now()}`
-  const title = `未命名文档 ${group.items.length + 1}` //.md
+  const title = `${t('app.labels.untitled_doc')} ${group.items.length + 1}` //.md
   const sortOrder = group.items.length
 
   await CreateDocNode(newId, groupId, 'doc', title, sortOrder)
@@ -508,11 +533,11 @@ const selectDoc = async (doc: MarkdownDoc) => {
   }
 }
 
-const openSettings = () => {
-  isSettingsActive.value = true
-  selected.value = 'general'
-  selectedDocId.value = ''
-}
+// const openSettings = () => {
+//   isSettingsActive.value = true
+//   selected.value = 'general'
+//   selectedDocId.value = ''
+// }
 
 // 自动聚焦并选中输入框文本
 const vFocus = {
@@ -610,17 +635,19 @@ const onDocContentSaved = ({ docId, content }: { docId: string; content: string 
 
 //
 const confirmRemoveGroup = (group: DocGroup) => {
+  // const content = group.items.length > 0
+  //   ? `确定删除分组「${group.name}」及其下的 ${group.items.length} 篇文档吗？此操作不可恢复。`
+  //   : `确定删除空分组「${group.name}」吗？此操作不可恢复。`
   const content = group.items.length > 0
-    ? `确定删除分组「${group.name}」及其下的 ${group.items.length} 篇文档吗？此操作不可恢复。`
-    : `确定删除空分组「${group.name}」吗？此操作不可恢复。`
-
+    ? t('components.docGroup.confirmRemove.contentWithItems', { name: group.name, count: group.items.length })
+    : t('components.docGroup.confirmRemove.contentEmpty', { name: group.name })
   Modal.confirm({
-    title: '确定删除分组吗？',
+    title: t('components.docGroup.confirmRemove.title'),//'确定删除分组吗？',
     icon: createVNode(ExclamationCircleOutlined),
     content,
-    okText: '确认',
+    okText: t('common.confirm'),//'确认',
     okType: 'danger',
-    cancelText: '取消',
+    cancelText: t('common.cancel'),//'取消',
     async onOk() {
       if (saveTimer && group.items.some(d => d.id === selectedDocId.value)) {
         clearTimeout(saveTimer)
@@ -633,12 +660,12 @@ const confirmRemoveGroup = (group: DocGroup) => {
 
 const confirmRemoveDoc = (group: DocGroup, doc: MarkdownDoc) => {
   Modal.confirm({
-    title: '确定删除文档吗？',
+    title: t('components.docGroup.confirmRemoveDoc.title'),//'确定删除文档吗？',
     icon: createVNode(ExclamationCircleOutlined),
-    content: `删除后，「${doc.title}」及其内容将无法恢复。`,
-    okText: '确认',
+    content: t('components.docGroup.confirmRemoveDoc.content', { title: doc.title }),//`删除后，「${doc.title}」及其内容将无法恢复。`,
+    okText: t('common.confirm'),//'确认',
     okType: 'danger',
-    cancelText: '取消',
+    cancelText: t('common.cancel'),//'取消',
     async onOk() {
       if (saveTimer && selectedDocId.value === doc.id) {
         clearTimeout(saveTimer)
@@ -728,5 +755,12 @@ body {
   background-color: transparent;
 }
 
-
+.settings-fade-enter-active,
+.settings-fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+.settings-fade-enter-from,
+.settings-fade-leave-to {
+  opacity: 0;
+}
 </style>

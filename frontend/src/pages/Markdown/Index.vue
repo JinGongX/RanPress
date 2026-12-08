@@ -75,14 +75,14 @@ const {
             <div class="top-actions">
                 <button class="tool-button" type="button" @click="insertSampleContent">
                     <Sparkles :size="15" />
-                    <span>示例</span>
+                    <span>{{ $t('markdown.buttons.example') }}</span>
                 </button>
                 <!-- <button class="tool-button" @click="fileInput?.click()">
                     <FileUp :size="16" />导入
                 </button> 
                 <input ref="fileInput" type="file" accept=".md,.markdown,.txt" hidden @change="importFile" />-->
                 <button class="tool-button" type="button" @click="insertLocalImages()">
-                    <ImagePlus :size="16" />插图
+                    <ImagePlus :size="16" />{{ $t('markdown.buttons.image') }}
                 </button>
                 <input ref="imageInput" type="file" accept="image/*" multiple hidden @change="insertImageInput" />
                 <!-- <button class="tool-button" @click="exportFile">
@@ -90,17 +90,24 @@ const {
                 </button> -->
                 <span class="top-divider"></span>
                 <button class="tool-button" @click="resetContent">
-                    <RotateCcw :size="15" />重置
+                    <RotateCcw :size="15" />{{ $t('markdown.buttons.reset') }}
                 </button>
                 <button class="primary-button wechat-button" @click="copyWechat">
                     <Check v-if="copied" :size="16" />
-                    <Copy v-else :size="16" />{{ copied ? '已复制' : '复制到公众号' }}
+                    <Copy v-else :size="16" />{{ copied ? $t('markdown.buttons.copy_success') : $t('markdown.buttons.copy') }}
                 </button>
                 <button type="button" class="primary-button" :disabled="!docId || isSaving || isLoading"
                     @click="handleSave">
                     <Save :size="16" />
                     <span>
-                        {{ isSaving ? '保存中...' : saveSuccessTip ? '已保存' : hasUnsavedChanges ? '保存*' : '保存' }}
+                        <!-- {{ isSaving ? '保存中...' : saveSuccessTip ? '已保存' : hasUnsavedChanges ? '保存*' : '保存' }} -->
+                        {{ isSaving
+                            ? $t('markdown.buttons.saving')
+                            : saveSuccessTip
+                            ? $t('markdown.buttons.saved')
+                            : hasUnsavedChanges
+                            ? $t('markdown.buttons.save_changes')
+                            : $t('markdown.buttons.save') }}
                     </span>
                 </button>
             </div>
@@ -109,26 +116,26 @@ const {
             <section class="editor-panel">
                 <div class="panel-heading">
                     <div><span class="panel-kicker">01 / WRITE</span>
-                        <h2>Markdown 编辑</h2>
-                    </div><span class="live-pill"><i></i> 自动保存</span>
+                        <h2>{{ $t('markdown.label.editor') }}</h2>
+                    </div><span class="live-pill"><i></i> {{ $t('markdown.label.tips.auto_save') }}</span>
                 </div>
-                <div class="editor-toolbar"><span>文章内容</span><span>Markdown</span></div>
+                <div class="editor-toolbar"><span>{{ $t('markdown.label.article_content') }}</span><span>Markdown</span></div>
                 <!-- <div ref="editorHost" class="code-editor scrollbar-thin"></div> -->
                 <div class="editor-wrapper relative">
                     <div ref="editorHost" class="editor-editor  scrollbar-thin"></div>
                     <div v-if="!isLoading && isEmptyPlaceholderVisible" class="editor-empty-hint">
-                        <p class="hint-title">从这里开始写点什么吧…</p>
-                        <p class="hint-sub">支持 Markdown 语法、代码块与 [!TIP] 提示框；也可在上方恢复示例文章。</p>
+                        <p class="hint-title">{{ $t('markdown.label.tips.hint_title') }}</p>
+                        <p class="hint-sub">{{ $t('markdown.label.tips.hint_content') }}</p>
                     </div>
                 </div>
                 <div class="editor-footer"><span>支持标准 Markdown · GFM</span><span>{{ markdownText.length.toLocaleString()
-                        }} 字符</span></div>
+                        }} {{ $t('markdown.label.tips.char_count') }}</span></div>
             </section>
             <section class="preview-panel">
                 <div class="preview-top">
                     <div>
                         <span class="panel-kicker">02 / PREVIEW</span>
-                        <h2>实时预览</h2>
+                        <h2>{{ $t('markdown.label.preview') }}</h2>
                     </div>
 
                     <div class="preview-actions">
@@ -138,16 +145,16 @@ const {
                         </button> -->
                         <div class="preview-switch">
                             <button :class="{ selected: mobilePreview }" @click="mobilePreview = true">
-                                <Smartphone :size="15" />手机
+                                <Smartphone :size="15" />{{ $t('markdown.label.tips.mobile') }}
                             </button>
                             <button :class="{ selected: !mobilePreview }" @click="mobilePreview = false">
-                                <Monitor :size="15" />宽屏
+                                <Monitor :size="15" />{{ $t('markdown.label.tips.desktop') }}
                             </button>
                         </div>
-                        <a-tooltip title="排版设置" v-model:open="tooltipOpen" :destroy-tooltip-on-hide="true"
+                        <a-tooltip :title="$t('markdown.label.layout_setting')" v-model:open="tooltipOpen" :destroy-tooltip-on-hide="true"
                             @openChange="(val) => (tooltipOpen = val)">
                             <button ref="settingsBtnRef" class="settings-toggle" :class="{ selected: showSettings }"
-                                aria-label="排版设置" @click="toggleSettings">
+                                aria-label="{{ $t('markdown.label.layout_setting') }}" @click="toggleSettings">
                                 <Settings2 :size="15" />
                             </button>
                         </a-tooltip>
@@ -161,21 +168,21 @@ const {
                         <article ref="previewHost" class="article-content"
                             :class="[`theme-${theme.id}`, `code-style-${codeStyle}`]" :style="articleStyle"
                             v-html="html"></article>
-                        <div class="phone-bottom"><span>♡　赞</span><span>↗　分享</span><span>☆　收藏</span></div>
+                        <div class="phone-bottom"><span>{{ $t('markdown.label.tips.phone_bottom_like') }}</span><span>{{ $t('markdown.label.tips.phone_bottom_share') }}</span><span>{{ $t('markdown.label.tips.phone_bottom_collect') }}</span></div>
                     </div>
                 </div>
-                <div class="preview-caption"><span><i></i> 实时渲染</span><span>预览效果仅供参考，以公众号实际粘贴为准</span></div>
+                <div class="preview-caption"><span><i></i> {{ $t('markdown.label.preview') }}</span><span>{{ $t('markdown.label.tips.preview_note') }}</span></div>
             </section>
             <Transition name="settings-drawer">
                 <aside class="settings-panel  scrollbar-thin" v-if="showSettings">
                     <div class="settings-heading">
                         <div><span class="panel-kicker">03 / DESIGN</span>
-                            <h2>排版设计</h2>
+                            <h2>{{ $t('markdown.label.layout_setting') }}</h2>
                         </div>
                         <Sparkles :size="18" class="sparkle" />
                     </div>
                     <div class="setting-section">
-                        <div class="section-title"><span>主题风格</span><span class="section-count">{{ themes.length }}
+                        <div class="section-title"><span>{{ $t('markdown.label.tips.theme_style') }}</span><span class="section-count">{{ themes.length }}
                                 STYLES</span></div>
                         <div class="theme-grid"><button v-for="item in themes" :key="item.id" class="theme-card"
                                 :class="{ active: activeTheme === item.id }" @click="chooseTheme(item.id)">
@@ -194,27 +201,27 @@ const {
                         <p class="theme-description">{{ theme.description }}</p>
                     </div>
                     <div class="setting-section">
-                        <div class="section-title"><span>正文排版</span><span class="section-count">TYPOGRAPHY</span></div>
+                        <div class="section-title"><span>{{ $t('markdown.label.tips.text_layout') }}</span><span class="section-count">TYPOGRAPHY</span></div>
                         <div class="range-setting">
-                            <div><label>正文字号</label><strong>{{ fontSize }}px</strong></div>
+                            <div><label>{{ $t('markdown.label.tips.font_size') }}</label><strong>{{ fontSize }}px</strong></div>
                             <!-- <input v-model.number="fontSize"
                             type="range" min="14" max="20" step="1" /> -->
                             <a-slider v-model:value="fontSize" :min="14" :max="20" :step="1" />
                         </div>
                         <div class="range-setting">
-                            <div><label>行间距</label><strong>{{ lineHeight.toFixed(1) }}</strong></div>
+                            <div><label>{{ $t('markdown.label.tips.line_height') }}</label><strong>{{ lineHeight.toFixed(1) }}</strong></div>
                             <!-- <input v-model.number="lineHeight" type="range" min="1.5" max="2.3" step="0.1" /> -->
                             <a-slider v-model:value="lineHeight" :min="1.5" :max="2.3" :step="0.1" />
                         </div>
                         <div class="range-setting">
-                            <div><label>段落间距</label><strong>{{ paragraphGap }}px</strong></div>
+                            <div><label>{{ $t('markdown.label.tips.p_height') }}</label><strong>{{ paragraphGap }}px</strong></div>
                             <a-slider v-model:value="paragraphGap" :min="8" :max="32" :step="2" />
                         </div>
                     </div>
                     <div class="setting-section code-style-section">
-                        <div class="section-title"><span>代码块样式</span><span class="section-count">CODE BLOCK</span></div>
+                        <div class="section-title"><span>{{ $t('markdown.label.tips.code_style') }}</span><span class="section-count">CODE BLOCK</span></div>
                         <div class="code-style-options"><button
-                                v-for="item in [{ id: 'macos', name: 'macOS', desc: '红黄绿窗口点' }, { id: 'github', name: 'GitHub', desc: '简洁深色标题' }, { id: 'vscode', name: 'VS Code', desc: '编辑器风格' }]"
+                                v-for="item in [{ id: 'macos', name: 'macOS', desc:  $t('markdown.label.tips.code_style_options.0.desc') }, { id: 'github', name: 'GitHub', desc: $t('markdown.label.tips.code_style_options.1.desc') }, { id: 'vscode', name: 'VS Code', desc: $t('markdown.label.tips.code_style_options.2.desc') }]"
                                 :key="item.id" :class="{ active: codeStyle === item.id }"
                                 @click="chooseCodeStyle(item.id as CodeBlockStyle)"><span class="code-style-preview"
                                     :class="`preview-${item.id}`"><template
@@ -225,17 +232,17 @@ const {
                     </div>
                     <div class="settings-tip">
                         <div class="tip-icon">✳</div>
-                        <div><strong>提示框与重点组件</strong>
-                            <p>在引用首行使用 [!TIP]、[!WARNING]、[!SUCCESS] 或 [!INFO]，即可生成对应提示卡片。</p>
+                        <div><strong>{{ $t('markdown.label.tips.settings_tip') }}</strong>
+                            <p>{{ $t('markdown.label.tips.settings_tip_content') }}</p>
                         </div>
                     </div>
                     <div class="settings-bottom">
-                        <PanelRightClose :size="14" /> 样式会自动保存在本地
+                        <PanelRightClose :size="14" /> {{ $t('markdown.label.tips.local_save') }}
                     </div>
                 </aside>
             </Transition>
         </main>
-        <footer class="app-footer"><span>RanPress <b>0.3.1</b></span><span>Beautiful WeChat Articles, Powered by
+        <footer class="app-footer"><span>RanPress <b>1.0.0</b></span><span>Beautiful WeChat Articles, Powered by
                 Markdown.</span><span>CONTENT FIRST · DESIGN BETTER</span></footer>
     </div>
 </template>
@@ -258,4 +265,77 @@ const {
 .scrollbar-thin::-webkit-scrollbar-track {
     background-color: transparent;
 }
+
+/* ===== 高度链：从根节点到滚动容器，每一层都要有确定高度 ===== */
+html, body, #app {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* 整个页面是一个纵向 flex：header / main / footer */
+.app-shell, #app > div {          /* 换成你最外层 div 的 class */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.workspace {
+    flex: 1 1 auto;
+    min-height: 0;                 /* 关键 */
+    overflow: hidden;
+}
+
+/* 左右两个面板 */
+.editor-panel,
+.preview-panel,
+.settings-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;                 /* 关键 */
+    overflow: hidden;
+}
+
+/* 编辑区 */
+.editor-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;                 /* 关键 */
+    position: relative;
+    overflow: hidden;
+}
+.editor-editor {
+    height: 100%;
+    /*overflow: hidden;               交给 CodeMirror 内部滚动 */
+}
+.editor-editor .cm-editor {
+    height: 100%;
+}
+.editor-editor .cm-scroller {
+    overflow: auto !important;
+}
+
+/* 预览区 */
+.canvas-area {
+    flex: 1 1 auto;
+    min-height: 0;                 /* 关键 */
+    overflow-y: auto;
+}
+
+/* 设置抽屉自身滚动 */
+.settings-panel {
+    overflow-y: auto;
+}
+
+/* 滚动区域禁止成为 Wails 拖拽区（Windows 上会吞掉滚轮） */
+.editor-panel, .preview-panel, .settings-panel,
+.canvas-area, .cm-scroller {
+    --wails-draggable: no-drag;
+    -webkit-app-region: no-drag;
+}
+
+/* Windows 上让 CodeMirror 的滚动条也是细的 */
+.cm-scroller::-webkit-scrollbar { width: 6px; height: 6px; }
+.cm-scroller::-webkit-scrollbar-thumb { background: #555; border-radius: 4px; }
+.cm-scroller::-webkit-scrollbar-track { background: transparent; }
 </style>

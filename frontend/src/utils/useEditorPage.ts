@@ -22,7 +22,6 @@ interface UseEditorPageOptions {
 }
 
 export function useEditorPage(options?: UseEditorPageOptions) {
-
     const starter = `# 从零开始，打造更好的技术内容体验
 
 > 好的技术文章，不仅要讲清楚问题，也应该让阅读过程更加舒服。
@@ -408,13 +407,13 @@ func main() {
 
     // 调试用：控制台执行 window.__ranpressScrollDebug() 查看锚点与映射
     let lastScrollMap: { e: number[]; p: number[]; total: number; used: number } | null = null
-    ;(window as any).__ranpressScrollDebug = () => {
-        const eEl = getEditorScroller()
-        console.log('editorScroller:', eEl?.className, 'previewScroller:', previewScrollEl?.className)
-        console.log('previewChildren:', previewHost.value?.children.length, 'anchors:', anchorPairs.length)
-        console.table(anchorPairs.map(a => ({ line: a.line, tag: a.el.tagName, text: (a.el.textContent ?? '').trim().slice(0, 16) })))
-        console.log('map:', lastScrollMap)
-    }
+        ; (window as any).__ranpressScrollDebug = () => {
+            const eEl = getEditorScroller()
+            console.log('editorScroller:', eEl?.className, 'previewScroller:', previewScrollEl?.className)
+            console.log('previewChildren:', previewHost.value?.children.length, 'anchors:', anchorPairs.length)
+            console.table(anchorPairs.map(a => ({ line: a.line, tag: a.el.tagName, text: (a.el.textContent ?? '').trim().slice(0, 16) })))
+            console.log('map:', lastScrollMap)
+        }
 
     function mapScroll(v: number, from: number[], to: number[]): number {
         const last = from.length - 1
@@ -514,6 +513,7 @@ func main() {
         if (previewRafId) cancelAnimationFrame(previewRafId)
         if (releaseLockTimer) window.clearTimeout(releaseLockTimer)
         window.removeEventListener('keydown', onKeyDown)
+        clearAutoSaveTimer()
     })
     watch([html, mobilePreview, fontSize, lineHeight, paragraphGap, showSettings], () => {
         rebuildAnchors()
@@ -986,6 +986,7 @@ func main() {
         watch(
             docId,
             async (newId, oldId) => {
+                clearAutoSaveTimer() // 切换文档前清掉旧的自动保存计时器
                 if (oldId && hasUnsavedChanges.value) {
                     await SaveDocContent(oldId, markdownText.value)
                     hasUnsavedChanges.value = false
@@ -1124,6 +1125,34 @@ func main() {
             },
         })
     }
+
+    // ====== 自动保存（防抖，停止输入 2 秒后触发） ======
+    const AUTO_SAVE_DELAY = 2000
+    let autoSaveTimer: ReturnType<typeof setTimeout> | null = null
+
+    function clearAutoSaveTimer() {
+        if (autoSaveTimer) {
+            clearTimeout(autoSaveTimer)
+            autoSaveTimer = null
+        }
+    }
+
+    function scheduleAutoSave() {
+        clearAutoSaveTimer()
+        autoSaveTimer = setTimeout(() => {
+            autoSaveTimer = null
+            // handleSave 内部已经判断了 !currentId / isSaving.value，这里直接调用即可
+            handleSave()
+        }, AUTO_SAVE_DELAY)
+    }
+
+    watch(markdownText, () => {
+        // 程序性赋值（加载文档 / 清空 / 填入示例）不算用户输入，不触发自动保存
+        if (isApplyingExternalContent) return
+        hasUnsavedChanges.value = true
+        scheduleAutoSave()
+    })
+
 
     return {
         showSettings,

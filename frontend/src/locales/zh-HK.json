@@ -1,9 +1,10 @@
 {
-  "appmenus":{
+  "appmenus": {
     "second": "第二窗口",
-    "version": "版本: 0.3.0",
+    "version": "版本: 1.0.1",
     "quit": "退出應用",
-    "preferences": "偏好設定"
+    "preferences": "打開窗口",
+    "update": "檢查更新"
   },
   "menus": {
     "about": "關於",
@@ -19,7 +20,24 @@
   },
   "app": {
     "login": "登入",
-    "title": "我的應用"
+    "title": "我的應用",
+    "labels": {
+      "group": "目錄分組",
+      "documents": "篇文檔",
+      "untitled_doc": "未命名文檔",
+      "default_group": "默認分組"
+    },
+    "tips": {
+      "create_group": "新建分組",
+      "create_doc": "在此分組新建文檔",
+      "edit_group": "重命名分組",
+      "edit_doc": "重命名文檔",
+      "delete_group": "删除分組",
+      "delete_doc": "删除文檔"
+    },
+    "buttons": {
+      "create_doc": "點擊添加文檔"
+    }
   },
   "components": {
     "general": {
@@ -61,37 +79,132 @@
       "author": "Jin Gong",
       "description_p1": "只是在合適的時候，",
       "description_p2": "做一些合適的事。"
-     },
-     "dashboard":{
-      "title":{
-           "upcoming_task": "即將到來的任務"
+    },
+    "dashboard": {
+      "title": {
+        "upcoming_task": "即將到來的任務"
       },
-      "label":{
-        "total_tasks":"總任務數",
-        "completed_tasks":"已完成任務",
-        "pending_tasks":"待辦任務",
-        "no_tasks":"暫無任務"
+      "label": {
+        "total_tasks": "總任務數",
+        "completed_tasks": "已完成任務",
+        "pending_tasks": "待辦任務",
+        "no_tasks": "暫無任務"
       },
-        "buttons":{
-          "newtask":"新建任務",
-          "upcoming_all":"全部",
-          "upcoming_priority":"優先"
-        }
-     },
-      "tags":{
-        "title":{
-          "manage_tags":"標籤"
-        },
-        "label":{
-          "icon":"標籤圖示",
-          "current_preview":"當前預覽",
-          "tagcolor":"標籤顏色",
-          "subtags":"子標籤"
-        },
-        "buttons":{
-          "newtag":"新建標籤",
-          "add_subtag":"添加"
-        }
+      "buttons": {
+        "newtask": "新建任務",
+        "upcoming_all": "全部",
+        "upcoming_priority": "優先"
       }
+    },
+    "tags": {
+      "title": {
+        "manage_tags": "標籤"
+      },
+      "label": {
+        "icon": "標籤圖示",
+        "current_preview": "當前預覽",
+        "tagcolor": "標籤顏色",
+        "subtags": "子標籤"
+      },
+      "buttons": {
+        "newtag": "新建標籤",
+        "add_subtag": "添加"
+      }
+    },
+    "setting": {
+      "label": {
+        "appearance": "外觀",
+        "language": "語言",
+        "shortcut": "快捷鍵",
+        "update": "檢查更新",
+        "about": "關於"
+      },
+      "title": {
+        "setting": "設置"
+      },
+      "update": {
+        "up_to_date": "已是最新版本"
+      }
+    },
+    "docGroup": {
+      "confirmRemove": {
+        "title": "確定刪除分組嗎？",
+        "contentWithItems": "確定刪除分組「{name}」及其下的 {count} 篇文檔嗎？此操作不可恢復。",
+        "contentEmpty": "確定刪除空分組「{name}」嗎？此操作不可恢復。"
+      },
+      "confirmRemoveDoc": {
+        "title": "確定刪除文檔嗎？",
+        "content": "刪除後，「{title}」及其內容將無法恢復。"
+      }
+    }
+  },
+  "markdown": {
+    "label": {
+      "editor": "Markdown 編輯",
+      "preview": "实時預覽",
+      "article_content": "文章內容",
+      "layout_setting": "排版設置",
+      "tips": {
+        "auto_save": "自動保存",
+        "hint_title": "从这里开始写点什么吧…",
+        "hint_content": "支持 Markdown 语法、代码块与 [!TIP] 提示框；也可在上方恢复示例文章。",
+        "mobile": "手機",
+        "desktop": "寬屏",
+        "phone_bottom_like": "♡　赞",
+        "phone_bottom_share": "↗　分享",
+        "phone_bottom_collect": "☆　收藏",
+        "theme_style": "主題風格",
+        "code_style": "代碼風格",
+        "text_layout": "正文排版",
+        "font_size": "正文字号",
+        "line_height": "行間距",
+        "p_height": "段落間距",
+        "settings_tip": "提示框与關鍵組件",
+        "settings_tip_content": "在引用首行使用 [!TIP]、[!WARNING]、[!SUCCESS] 或 [!INFO]，即可生成對應提示卡片。",
+        "code_style_options": [
+          {
+            "id": "macos",
+            "name": "macOS",
+            "desc": " 紅黃綠窗口點"
+          },
+          {
+            "id": "github",
+            "name": "GitHub",
+            "desc": "簡潔深色標題"
+          },
+          {
+            "id": "vscode",
+            "name": "VS Code",
+            "desc": "編輯器風格"
+          }
+        ],
+        "char_count": "字符",
+        "local_save": "样式会自动保存在本地",
+        "preview_note": "預覽效果僅供參考，以公眾號實際粘貼為準"
+      }
+    },
+    "buttons": {
+      "copy": "複製到微信",
+      "copy_success": "已複製",
+      "copy_fail": "複製失敗",
+      "example": "示例",
+      "image": "插圖",
+      "reset": "重置",
+      "save": "保存",
+      "saving": "保存中...",
+      "saved": "已保存",
+      "save_changes": "保存*",
+      "save_success": "已保存"
+    },
+    "editor": {
+      "placeholder": "在此输入Markdown内容..."
+    },
+    "preview": {
+      "placeholder": "預覽區"
+    }
+  },
+  "common": {
+    "confirm": "確認",
+    "cancel": "取消"
   }
 }

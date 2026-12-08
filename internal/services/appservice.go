@@ -41,7 +41,7 @@ type AppService struct {
 	UploadDir     string
 }
 
-var HotkeyShowSecondWindow = 1 // 显示第二个窗口的快捷键ID
+var HotkeyShowWindow = 1 // 显示窗口的快捷键ID
 
 func (a *AppService) SetApp(app *application.App, i18nFS embed.FS, suidb *SuiStore) {
 	a.App = app
@@ -90,16 +90,16 @@ func (a *AppService) SetApp(app *application.App, i18nFS embed.FS, suidb *SuiSto
 	// a.SecondWindow = secondWindow
 	a.Mainwindow = mainwindow
 	// Register the hotkey to show and focus the second window
-	// RegisterWindowAndCallback(HotkeyShowSecondWindow, a.SecondWindow, func() {
-	// 	if a.SecondWindow == nil {
-	// 		return
-	// 	}
-	// 	//screen, _ := secondWindow.GetScreen()                            // 获取屏幕信息
-	// 	//secondWindow.SetPosition((screen.X+screen.Size.Width-340)*2, 10) //+10
-	// 	//hotkey.ActivateApp()
-	// 	a.SecondWindow.Show()
-	// 	a.SecondWindow.Focus() // 聚焦窗口
-	// })
+	RegisterWindowAndCallback(HotkeyShowWindow, a.Mainwindow, func() {
+		if a.Mainwindow == nil {
+			return
+		}
+		//screen, _ := secondWindow.GetScreen()                            // 获取屏幕信息
+		//secondWindow.SetPosition((screen.X+screen.Size.Width-340)*2, 10) //+10
+		//hotkey.ActivateApp()
+		a.Mainwindow.Show()
+		a.Mainwindow.Focus() // 聚焦窗口
+	})
 
 	a.Mainwindow.RegisterHook(events.Common.WindowClosing, func(e *application.WindowEvent) {
 		// Prevent the window from closing
@@ -332,6 +332,21 @@ func (a *AppService) SaveImage(name string, data []byte) (string, error) {
 }
 
 // CheckForUpdates checks for updates using the application's updater and installs them if available.
+//
+//	func (a *AppService) CheckForUpdates() error {
+//		return a.App.Updater.CheckAndInstall(context.Background())
+//	}
+//
+// CheckForUpdates checks for updates and installs them if available.
 func (a *AppService) CheckForUpdates() error {
-	return a.App.Updater.CheckAndInstall(context.Background())
+	err := a.App.Updater.CheckAndInstall(context.Background())
+	if err != nil {
+		if strings.Contains(err.Error(), "rate limit") {
+			log.Printf("update check skipped: rate limited")
+			return nil // 限流不当作错误
+		}
+		log.Printf("During check: %v", err)
+		return err
+	}
+	return nil
 }

@@ -1,14 +1,31 @@
 {
   "app": {
     "title": "My App",
-    "login": "Login"
+    "login": "Login",
+    "labels": {
+      "group": "Directory Group",
+      "documents": "Documents",
+      "untitled_doc": "Untitled Document",
+      "default_group": "Default Group"
+    },
+    "tips": {
+      "create_group": "Create Group",
+      "create_doc": "Create Document",
+      "edit_group": "Rename Group",
+      "edit_doc": "Rename Document",
+      "delete_group": "Delete Group",
+      "delete_doc": "Delete Document"
+    },
+    "buttons": {
+      "create_doc": "Click to add document"
+    }
   },
   "appmenus": {
     "second": "Second win",
-    "version": "Version: 0.3.0",
+    "version": "Version: 1.0.1",
     "quit": "Quit",
     "update": "Updates",
-    "preferences": "Settings"
+    "preferences": "Open Window"
   },
   "menus": {
     "about": "About",
@@ -60,38 +77,126 @@
       "author": "Jin Gong",
       "description_p1": "Just do the right thing,",
       "description_p2": "at the right time."
-     },
-     "dashboard":{
-      "title":{
-        "upcoming_task":"Upcoming Tasks"
+    },
+    "dashboard": {
+      "title": {
+        "upcoming_task": "Upcoming Tasks"
       },
-      "label":{
-        "total_tasks":"Total Tasks",
-        "completed_tasks":"Completed Tasks",
-        "pending_tasks":"Pending Tasks",
-        "no_tasks":"No Tasks"
+      "label": {
+        "total_tasks": "Total Tasks",
+        "completed_tasks": "Completed Tasks",
+        "pending_tasks": "Pending Tasks",
+        "no_tasks": "No Tasks"
       },
-        "buttons":{
-          "newtask":"New Task",
-          "upcoming_all":"All",
-          "upcoming_priority":"Priority"
-        }
-     },
-      "tags":{
-        "title":{
-          "manage_tags":"Tags"
-        },
-        "label":{
-          "name":"Name",
-          "tagcolor":"TAG COLOR",
-          "tagicon":"TAG ICON",
-          "current_preview":"CURRENT PREVIEW",
-          "subtags":"SUB TAGS"
-        },
-        "buttons":{
-          "newtag":"New Tag",
-          "add_subtag":"Add"
-        }
+      "buttons": {
+        "newtask": "New Task",
+        "upcoming_all": "All",
+        "upcoming_priority": "Priority"
       }
+    },
+    "tags": {
+      "title": {
+        "manage_tags": "Tags"
+      },
+      "label": {
+        "name": "Name",
+        "tagcolor": "TAG COLOR",
+        "tagicon": "TAG ICON",
+        "current_preview": "CURRENT PREVIEW",
+        "subtags": "SUB TAGS"
+      },
+      "buttons": {
+        "newtag": "New Tag",
+        "add_subtag": "Add"
+      }
+    },
+    "setting": {
+      "label": {
+        "appearance": "Appearance",
+        "language": "Language",
+        "shortcut": "Shortcut",
+        "update": "Update",
+        "about": "About"
+      },
+      "title": {
+        "setting": "Settings"
+      },
+      "update": {
+        "up_to_date": "Up to date"
+      }
+    },
+    "docGroup": {
+      "confirmRemove": {
+        "title": "Are you sure to delete the group?",
+        "contentWithItems": "Are you sure to delete the group \"{name}\" and its {count} documents? This operation cannot be undone.",
+        "contentEmpty": "Are you sure to delete the empty group \"{name}\"? This operation cannot be undone."
+      },
+      "confirmRemoveDoc": {
+        "title": "Are you sure to delete the document?",
+        "content": "After deletion, \"{title}\" and its content will be unrecoverable."
+      }
+    }
+  },
+  "markdown": {
+    "buttons": {
+      "example": "Example",
+      "image": "Image",
+      "reset": "Reset",
+      "copy": "Copy to WeChat",
+      "copy_success": "Copied",
+      "save": "Save",
+      "saving": "Saving...",
+      "saved": "Saved",
+      "save_changes": "Save*",
+      "save_success": "Saved"
+    },
+    "label": {
+      "editor": "Markdown Editor",
+      "preview": "Live Preview",
+      "article_content": "Article Content",
+      "layout_setting": "Layout Settings",
+      "tips": {
+        "auto_save": "Auto Save",
+        "hint_title": "Start writing something here...",
+        "hint_content": "Supports Markdown syntax, code blocks and [!TIP] tip boxes; you can also restore the sample article above.",
+        "mobile": "Mobile",
+        "desktop": "Desktop",
+        "phone_bottom_like": "♡　Like",
+        "phone_bottom_share": "↗　Share",
+        "phone_bottom_collect": "☆　Collect",
+        "theme_style": "Theme Style",
+        "code_style": "Code Style",
+        "text_layout": "Text Layout",
+        "font_size": "Font Size",
+        "line_height": "Line Height",
+        "p_height": "Paragraph Height",
+        "settings_tip": "Tip Boxes and Key Components",
+        "settings_tip_content": "Use [!TIP], [!WARNING], [!SUCCESS] or [!INFO] at the beginning of a quote to generate the corresponding tip card.",
+        "code_style_options": [
+          {
+            "id": "macos",
+            "name": "macOS",
+            "desc": "macOS  dots"
+          },
+          {
+            "id": "github",
+            "name": "GitHub",
+            "desc": "Simple dark"
+          },
+          {
+            "id": "vscode",
+            "name": "VS Code",
+            "desc": "Editor style"
+          }
+        ],
+        "char_count": "Character Count",
+        "local_save": "Styles will be automatically saved locally",
+        "preview_note": "Preview is for reference only. Actual results may vary after pasting into WeChat."
+      }
+    }
+  },
+  "common": {
+    "confirm": "Confirm",
+    "cancel": "Cancel"
   }
 }

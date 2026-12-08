@@ -27,8 +27,8 @@ var assets embed.FS
 var I18nFS embed.FS
 
 const (
-	currentVersion   = "1.0.0"
-	githubRepository = "Github/RanPress"
+	currentVersion   = "1.0.1"
+	githubRepository = "JinGongX/RanPress"
 )
 
 // main function serves as the application's entry point. It initializes the application, creates a window,
@@ -68,34 +68,36 @@ func main() {
 		Mac: application.MacOptions{
 			ApplicationShouldTerminateAfterLastWindowClosed: true,
 		},
+		// 加上这个就搞定双开问题
+		SingleInstance: &application.SingleInstanceOptions{
+			UniqueID: "com.jingong.ranpress", // 用你自己的唯一 ID，推荐反域名格式
+			OnSecondInstanceLaunch: func(data application.SecondInstanceData) {
+				// 如果主窗口存在，把它恢复 & 聚焦
+				if appservice.Mainwindow != nil {
+					appservice.Mainwindow.Restore()
+					appservice.Mainwindow.Show()
+					appservice.Mainwindow.Focus()
+				}
+			},
+		},
+		OnShutdown: func() {
+			if appservice.Tray != nil {
+				appservice.Tray.Destroy()
+			}
+		},
 	})
 
-	githubToken := os.Getenv("GITHUB_TOKEN")
-	// 初始化 GitHub 更新源
-	gh, err := github.New(github.Config{
-		Repository:    githubRepository,
-		Token:         githubToken,
-		ChecksumAsset: "SHA256SUMS",
-	})
-	if err != nil {
-		log.Fatalf("initialize GitHub provider: %v", err)
+	// // 初始化 Updater
+	if setupUpdater(app) {
+		// 放到 goroutine 里，避免阻塞启动
+		go func() {
+			_ = appservice.CheckForUpdates()
+		}()
 	}
-
-	// 初始化 Updater
-	err = app.Updater.Init(updater.Config{
-		CurrentVersion: currentVersion,
-		Providers:      []updater.Provider{gh},
-	})
-	if err != nil {
-		log.Fatalf("initialize updater: %v", err)
-	}
-
-	log.Printf("Updater initialized, current version: %s",
-		app.Updater.CurrentVersion())
 
 	appservice.SetApp(app, I18nFS, suidb)
 	// Register hotkeys from the database and associate them with the second window.
-	//services.LoadAndRegisterHotkeysFrom(suidb, services.HotkeyShowSecondWindow)
+	services.LoadAndRegisterHotkeysFrom(suidb, services.HotkeyShowWindow)
 
 	// Create a goroutine that emits an event containing the current time every second.
 	// The frontend can listen to this event and update the UI accordingly.
@@ -114,6 +116,33 @@ func main() {
 	if _err != nil {
 		log.Fatal(_err)
 	}
+}
+
+// setupUpdater 初始化更新器，失败只记日志，不退出程序
+func setupUpdater(app *application.App) bool {
+	cfg := github.Config{
+		Repository:    githubRepository,
+		ChecksumAsset: "SHA256SUMS",
+	}
+	if t := os.Getenv("GITHUB_TOKEN"); t != "" {
+		cfg.Token = t // 仅测试环境
+	}
+
+	gh, err := github.New(cfg)
+	if err != nil {
+		log.Printf("initialize GitHub provider: %v", err)
+		return false
+	}
+
+	err = app.Updater.Init(updater.Config{
+		CurrentVersion: currentVersion,
+		Providers:      []updater.Provider{gh},
+	})
+	if err != nil {
+		log.Printf("initialize updater: %v", err)
+		return false
+	}
+	return true
 }
 
 // 统一获取上传目录，SaveImage 等写图片的地方也用这个函数，保证读写一致

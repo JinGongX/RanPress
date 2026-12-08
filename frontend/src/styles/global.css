@@ -381,7 +381,8 @@ body {
 .article-content {
     flex: 1 0 auto; /* 内容少时撑满到 phone-bottom 上方，内容多时随内容自然长高 */
     padding: 25px 21px 32px;
-    color: var(--theme-text);
+    /* color: var(--theme-text); */
+    color: #1a1a1a;
     font-size: var(--article-font);
     line-height: var(--article-line);
     overflow-wrap: anywhere;
@@ -1677,4 +1678,233 @@ button.primary-button:disabled {
 .article-content.theme-developer h3 b {
     background: none;
     padding: 0;
+}
+
+
+/* ========== Dark mode overrides (editor shell only) ========== */
+/* 预览画布 .phone-frame / .article-content 不受影响，始终跟随 theme.bg/theme.accent */
+
+.dark .app-shell {
+  background: #11161f;
+}
+
+.dark .topbar {
+  background: #161c27;
+  border-bottom-color: #232c3a;
+}
+
+.dark .brand-mark {
+  background: #e8edf4;
+  color: #161c27;
+}
+
+.dark .brand-sub {
+  color: #5c6878;
+}
+
+.dark .tool-button,
+.dark .primary-button {
+  border-color: #2a3444;
+  background: #1c2432;
+  color: #c3ccd9;
+}
+
+.dark .tool-button:hover {
+  background: #232c3c;
+}
+
+.dark .primary-button {
+  background: #3b5a86;
+  border-color: #3b5a86;
+  color: #fff;
+}
+
+.dark .primary-button:hover {
+  background: #4a6d9e;
+}
+
+.dark .top-divider {
+  background: rgba(148, 163, 184, 0.18);
+}
+
+.dark .editor-panel,
+.dark .preview-panel,
+.dark .settings-panel {
+  background: #171e29;
+  border-color: #232c3a;
+}
+
+/* preview-panel 原本是浅色底，暗黑模式下跟编辑区统一为深色外壳 */
+.dark .preview-panel {
+  background: #171e29;
+}
+
+.dark .panel-kicker {
+  color: #6b7789;
+}
+
+.dark .panel-heading h2,
+.dark .preview-top h2,
+.dark .settings-heading h2 {
+  color: #e8edf4;
+}
+
+.dark .live-pill {
+  color: #7a879a;
+}
+
+.dark .editor-toolbar {
+  border-top-color: #293342;
+  border-bottom-color: #293342;
+  color: #8491a2;
+}
+
+.dark .editor-footer {
+  border-top-color: #293342;
+  color: #677489;
+}
+
+.dark .preview-switch {
+  background: #202a3a;
+}
+
+.dark .preview-switch button {
+  color: #7d8998;
+}
+
+.dark .preview-switch button.selected {
+  background: #2c3850;
+  color: #e8edf4;
+  box-shadow: none;
+}
+
+.dark .settings-toggle {
+  border-color: #2a3444;
+  background: #1c2432;
+  color: #c3ccd9;
+}
+
+.dark .settings-toggle.selected {
+  background: #2c3850;
+  color: #e8edf4;
+}
+
+/* canvas-area 背景（.phone-frame 之外露出的空间），非预览内容本身 */
+.dark .canvas-area {
+  background: #11161f;
+}
+
+.dark .preview-caption {
+  color: #7a879a;
+  border-top-color: #232c3a;
+}
+
+.dark .preview-caption span:first-child {
+  color: #8d99ab;
+}
+
+.dark .sparkle {
+  color: #6b7789;
+}
+
+.dark .setting-section {
+  border-top-color: #232c3a;
+}
+
+.dark .section-title {
+  color: #cdd5e0;
+}
+
+.dark .section-count {
+  color: #6b7789;
+}
+
+.dark .theme-card {
+  border-color: #232c3a;
+  background: #1c2432;
+}
+
+.dark .theme-card:hover {
+  border-color: #3b4a60;
+}
+
+.dark .theme-meta > span {
+  color: #cdd5e0;
+}
+
+.dark .theme-meta small {
+  color: #6b7789;
+}
+
+.dark .theme-description {
+  color: #7a879a;
+}
+
+.dark .range-setting label {
+  color: #9aa6b6;
+}
+
+.dark .range-setting strong {
+  color: #c3ccd9;
+}
+
+.dark .code-style-options button {
+  border-color: #2a3444;
+  background: #1c2432;
+}
+
+.dark .code-style-options strong {
+  color: #cdd5e0;
+}
+
+.dark .code-style-options small {
+  color: #6b7789;
+}
+
+.dark .settings-tip {
+  background: #1c2432;
+}
+
+.dark .tip-icon {
+  background: #232c3a;
+  color: #9aa6b6;
+}
+
+.dark .settings-tip strong {
+  color: #cdd5e0;
+}
+
+.dark .settings-tip p {
+  color: #7a879a;
+}
+
+.dark .settings-bottom {
+  border-top-color: #232c3a;
+  color: #6b7789;
+}
+
+.dark .app-footer {
+  color: #6b7789;
+}
+
+.dark .app-footer b {
+  color: #9aa6b6;
+}
+
+/* “复制到公众号”单独使用绿色 */
+.dark .primary-button.wechat-button {
+    background: #22a06b;
+    border-color: #22a06b;
+    color: #fff;
+}
+
+.dark .primary-button.wechat-button:hover:not(:disabled) {
+    background: #1b8558;
+    border-color: #1b8558;
+    color: #fff;
+}
+
+.dark .primary-button.wechat-button:active:not(:disabled) {
+    background: #166e49;
+    border-color: #166e49;
 }
