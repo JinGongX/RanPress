@@ -13,7 +13,7 @@
  <img alt="Downloads" src="https://img.shields.io/github/downloads/JinGongX/RanPress/total?style=flat-square&color=brightgreen" />   </a>   <a href="[https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2FJinGongX%2FRanPress](https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2FJinGongX%2FRanPress)">   
    <img alt="Visitors" src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FJinGongX%2FRanPress&countColor=%23263759&style=flat-square" />   </a> </p>
 
-<p align="center">   <a href="[https://github.com/JinGongX/RanPress/releases](https://github.com/JinGongX/RanPress/releases)">    
+<p align="center">   <a href="https://github.com/JinGongX/RanPress/releases">    
  <img alt="Download" src="https://img.shields.io/badge/Download-Latest%20Release-blue?style=flat-square&logo=github" />   </a>   </p>
 
 <p align="center">
@@ -63,7 +63,7 @@
 前往 GitHub Releases 下载最新版本：
 
 <p align="center">
-&#x20; <a href="[https://github.com/JinGongX/RanPress/releases](https://github.com/JinGongX/RanPress/releases)">
+&#x20; <a href="https://github.com/JinGongX/RanPress/releases">
 &#x20;   <img src="https://img.shields.io/badge/Download-RanPress-blue?style=for-the-badge&logo=github" alt="Download RanPress" />
 &#x20; </a>
 </p>
@@ -170,7 +170,7 @@ It streamlines the writing and publishing workflow by transforming Markdown cont
 Download the latest version from GitHub Releases:
 
 <p align="center">
-&#x20; <a href="[https://github.com/JinGongX/RanPress/releases](https://github.com/JinGongX/RanPress/releases)">
+&#x20; <a href="https://github.com/JinGongX/RanPress/releases">
 &#x20;   <img src="https://img.shields.io/badge/Download-RanPress-blue?style=for-the-badge&logo=github" alt="Download RanPress" />
 &#x20; </a>
 </p>
