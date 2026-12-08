@@ -156,9 +156,6 @@ It streamlines the writing and publishing workflow by transforming Markdown cont
 ### 📸 Screenshots
 
 <p align="center">
-&#x20; <img src="docs/images/preview.png" width="90%" alt="RanPress Preview" />
-</p>
-<p align="center">
   <img src="docs/images/preview.png" width="340" />
   <img src="docs/images/image_dark_en.png" width="340" />
 </p>
